@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flight disruption | Model explorer</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#142c40;--muted:#4b6171;--accent:#09677b;--border:#cbd6df;--error:#a64c28;--error-bg:#f2d7c7;--good:#d6e8ec;--track:#e7edf1;--display:Georgia,'Times New Roman',serif;--body:'Trebuchet MS',Verdana,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}button,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:var(--surface);border-bottom:1px solid var(--border)}.wrap{max-width:1240px;margin:auto;padding:0 36px}.mast{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:19px;padding-bottom:19px}.mast strong{font-size:15px;letter-spacing:.02em}.mast span{color:var(--muted);font-size:13px}.mast svg{vertical-align:-3px;margin-right:7px}main{padding-top:30px!important;padding-bottom:40px!important}h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,4.1vw,50px)/1.08 var(--display);letter-spacing:-.035em}h2{font:normal 28px/1.15 var(--display);letter-spacing:-.02em}h3{font-size:15px;line-height:1.4}.intro{margin:8px 0 20px;color:var(--muted);max-width:850px}.picker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.picker-label{font-size:13px;font-weight:bold;margin-right:6px}.model-button{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:10px 15px;font-weight:bold;white-space:nowrap}.model-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.model-button:hover:not([aria-pressed="true"]){border-color:var(--accent)}.workbench{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}.selected{padding:20px 26px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:20px}.selected p{color:var(--muted);font-size:14px;margin-top:5px;max-width:760px}.threshold{white-space:nowrap;text-align:right;font-size:13px;color:var(--muted)}.threshold strong{display:block;font-size:26px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.main-grid{display:grid;grid-template-columns:1fr 1fr}.panel{padding:24px 26px;min-width:0}.panel+.panel{border-left:1px solid var(--border)}.section-label{font-size:13px;color:var(--muted);margin-top:5px}.metric-plot{margin-top:22px}.metric-row{margin:0 0 19px}.metric-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:7px;font-size:14px;font-weight:bold}.metric-head strong{font-size:22px;font-variant-numeric:tabular-nums;line-height:1}.rail{height:16px;background:var(--track);position:relative;border-radius:2px}.fill{position:absolute;height:100%;background:var(--accent);border-radius:2px;left:0;top:0}.reference{position:absolute;height:24px;width:2px;background:var(--ink);top:-4px;transform:translateX(-50%)}.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:7px}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.legend i{display:inline-block;vertical-align:middle;width:12px;height:12px;margin-right:5px;background:var(--accent)}.legend .marker{width:2px;background:var(--ink);height:15px}.legend .wrong{background:var(--error)}.legend .correct{background:var(--good);border:1px solid #9bbfc9}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--border);margin-top:20px;padding-top:15px}.numbers span,.error-numbers span{display:block;font-size:12px;color:var(--muted)}.numbers strong,.error-numbers strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:3px}.error-plot{margin-top:22px}.error-row{margin:0 0 18px}.error-title{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:bold;margin-bottom:7px}.error-title span{font-weight:normal;color:var(--muted);font-variant-numeric:tabular-nums}.stack{display:flex;height:23px;background:var(--track);border-radius:2px;overflow:hidden}.stack .correct-seg{background:var(--good);height:100%}.stack .wrong-seg{background:var(--error);height:100%}.split-labels{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}.split-labels b{color:var(--error);font-weight:bold}.error-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--border);padding-top:15px;margin-top:14px}.error-numbers small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.insight{background:#eaf2f5;border-top:1px solid var(--border);padding:13px 26px;color:var(--ink);font-size:14px}.insight strong{color:var(--accent)}.example{margin-top:28px}.example-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}.example-head p{font-size:13px;color:var(--muted);margin-top:5px}.example-head label{display:block;font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:4px}select{background:var(--surface);border:1px solid #9badba;border-radius:5px;padding:10px 12px;max-width:100%;min-width:250px}.ticket{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}.flight-data,.flight-result{padding:22px 26px;min-width:0}.flight-result{border-left:1px dashed #a9bbc7}.route{display:flex;gap:12px;align-items:center;font-size:35px;line-height:1;font-weight:bold;letter-spacing:-.055em;margin:6px 0 14px}.route svg{flex-shrink:0;color:var(--accent)}.flight-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}.flight-meta dt{font-size:12px;color:var(--muted)}.flight-meta dd{margin:1px 0 0;font-weight:bold;font-size:15px}.probline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:5px 0 7px}.probline strong{font:normal 44px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--accent)}.probline span{font-size:13px;font-weight:bold}.warning{color:var(--error)}.below{color:var(--muted)}.reveal-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.reveal{border:1px solid var(--accent);background:var(--surface);border-radius:5px;color:var(--accent);font-weight:bold;padding:8px 12px}.actual{font-weight:bold;font-size:14px}.actual[hidden]{display:none}.note{font-size:13px;color:var(--muted);margin-top:10px}.extra{margin-top:22px;border-top:1px solid var(--border)}details{border-bottom:1px solid var(--border);padding:13px 0}summary{font-weight:bold}details p{margin:9px 0;color:var(--muted);font-size:14px}.importance{max-width:780px;margin:14px 0}.imp-row{display:grid;grid-template-columns:155px 1fr 75px;gap:12px;align-items:center;margin:9px 0;font-size:13px}.imp-track{position:relative;background:var(--track);height:12px}.imp-bar{position:absolute;height:100%;background:var(--accent)}.imp-bar.neg{background:var(--error)}.imp-zero{position:absolute;height:16px;top:-2px;width:1px;background:var(--ink)}.imp-num{text-align:right;font-variant-numeric:tabular-nums}.comparison{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.comparison td,.comparison th{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}.comparison th:first-child,.comparison td:first-child{text-align:left}.comparison tr.active{background:#e5f0f3}.comparison-wrap{overflow:auto;margin-top:12px}.footer{font-size:12px;color:var(--muted);margin-top:18px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:780px){.wrap{padding-left:18px;padding-right:18px}.mast{align-items:flex-start;flex-direction:column;gap:3px}.main-grid,.ticket{grid-template-columns:1fr}.panel+.panel,.flight-result{border-left:0;border-top:1px solid var(--border)}.selected,.panel,.flight-data,.flight-result{padding:18px}.selected{align-items:flex-start}.threshold{font-size:11px}.threshold strong{font-size:22px}.insight{padding:13px 18px}.picker{gap:6px}.picker-label{width:100%}.model-button{padding:8px 11px;font-size:14px}.numbers strong,.error-numbers strong{font-size:21px}.example-head>div{width:100%}select{width:100%;min-width:0}.imp-row{grid-template-columns:110px 1fr 60px;gap:6px}.flight-meta{grid-template-columns:repeat(2,1fr)}}
+
+.flow-section{margin-top:32px}.flow-section>h2{margin-bottom:7px}.section-copy{color:var(--muted);font-size:14px;margin-bottom:15px}.model-list{margin:14px 0 0;padding-left:23px;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;max-width:850px}.model-list li{padding-left:4px}.model-list li::marker{color:var(--accent)}.model-list strong{font-weight:bold}.model-list span{display:block;color:var(--muted);font-size:13px}.timeline{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px 26px}.timebar{display:grid;grid-template-columns:12fr 2fr 2fr 4fr;gap:3px;height:43px;margin:12px 0 4px}.timebar div{display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:12px;white-space:nowrap;border-radius:3px}.timebar .train{background:#25566e}.timebar .tune{background:#477e90}.timebar .review{background:#09677b}.timebar .test{color:var(--ink);background:#e7edf1;border:1px dashed #8196a6}.time-dates{display:grid;grid-template-columns:12fr 2fr 2fr 4fr;gap:3px;color:var(--muted);font-size:11px}.time-dates span:last-child{text-align:left}.split-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px}.split-item{border-top:3px solid var(--split);padding-top:9px}.split-item strong{font-size:14px;display:block}.split-item b{font-size:23px;font-variant-numeric:tabular-nums;display:block}.split-item span{font-size:12px;color:var(--muted);display:block}.compare-open{margin-top:20px}.compare-open h3{margin-bottom:5px}.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.matrix-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:19px 21px}.matrix-block.active{border:2px solid var(--accent);padding:18px 20px}.matrix-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.matrix-head h3{font-size:17px}.matrix-head span{font-size:12px;color:var(--muted)}.matrix-chart{display:grid;grid-template-columns:20px 70px minmax(0,1fr);grid-template-rows:22px 22px auto;gap:4px 7px;align-items:center}.matrix-x{grid-column:3;grid-row:1;text-align:center;font-size:12px;font-weight:bold}.matrix-col{grid-column:3;grid-row:2;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12px;color:var(--muted)}.matrix-y{grid-column:1;grid-row:3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:bold;text-align:center}.matrix-row{grid-column:2;grid-row:3;display:grid;grid-template-rows:1fr 1fr;height:100%;align-items:center;font-size:12px;color:var(--muted);text-align:right;padding-right:3px}.matrix-cells{grid-column:3;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:3px}.matrix-cell{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;border-radius:2px}.matrix-cell strong{font-size:clamp(19px,2.5vw,27px);line-height:1.1}.matrix-cell small{font-size:11px;margin-top:5px;text-align:center}.matrix-note{font-size:12px;color:var(--muted);margin-top:11px}.matrix-legend{display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:12px;color:var(--muted);margin:0 0 10px}.matrix-gradient{width:100px;height:9px;background:linear-gradient(90deg,#edf4fa,#08466b);border-radius:2px}.example{margin-top:32px}.comparison tr.active td:first-child{font-weight:bold}
+@media(max-width:780px){.model-list,.matrix-grid{grid-template-columns:1fr}.timeline{padding:16px}.split-list{grid-template-columns:1fr 1fr;gap:13px}.timebar{height:36px}.timebar div{font-size:10px}.time-dates{font-size:9px}.matrix-block{padding:15px}.matrix-block.active{padding:14px}.matrix-chart{grid-template-columns:17px 64px minmax(0,1fr)}.matrix-cell{min-height:74px}.flow-section{margin-top:25px}}
+@media(max-width:420px){.timebar .tune span,.timebar .review span{font-size:0}.timebar .tune span:after{content:'Tune';font-size:9px}.timebar .review span:after{content:'Eval';font-size:9px}.time-dates span{font-size:8px}.matrix-chart{grid-template-columns:15px 59px minmax(0,1fr)}}
+.feature-workbench{margin-top:14px}.feature-workbench .importance{max-width:none;margin:0}.feature-workbench .imp-row{grid-template-columns:160px minmax(0,1fr) 75px;margin:12px 0}.feature-workbench .imp-track{height:17px}.feature-workbench .imp-zero{height:21px}.imp-axis #importanceAxis{position:relative;height:20px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.imp-axis #importanceAxis span{position:absolute;transform:translateX(-50%)}.feature-table td:nth-child(2),.feature-table th:nth-child(2){text-align:left}.feature-workbench .selected label{display:block;margin-bottom:4px}.feature-workbench .selected select{min-width:190px}@media(max-width:700px){.feature-workbench .selected{align-items:stretch;flex-direction:column}.feature-workbench .selected select{width:100%}.feature-workbench .imp-row{grid-template-columns:105px minmax(0,1fr) 48px;gap:7px;font-size:12px}}</style></head>
+<body><header><div class="wrap mast"><strong><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 21 5M5 4l7 7M13 13l7 7M3 19l6-2 2-6" stroke-linecap="round" stroke-linejoin="round"/></svg> Introductory Data Science / Flight disruptions</strong><span>Preliminary evaluation · Mar–Apr 2026 · 51,443 flights</span></div></header>
+<main class="wrap"><h1>Flight disruption prediction</h1><p class="intro">Which model best predicts whether a flight will arrive at least 15 minutes late or be cancelled?</p>
+<section class="flow-section" aria-labelledby="models-heading"><h2 id="models-heading">Models tested</h2><ul class="model-list"><li><strong>Logistic regression</strong><span>Linear probability model with a logistic link.</span></li><li><strong>Decision tree</strong><span>Prediction through a sequence of decision rules.</span></li><li><strong>Random forest</strong><span>Ensemble of decision trees.</span></li><li><strong>XGBoost</strong><span>Sequentially boosted decision trees.</span></li></ul></section>
+<section class="flow-section" aria-labelledby="split-heading"><h2 id="split-heading">Data split</h2><p class="section-copy">498,520 eligible flights split chronologically. All four models use the same periods.</p><div class="timeline"><div class="timebar" role="img" aria-label="Timeline: January to December 2025 training, January to February 2026 threshold selection, March to April 2026 preliminary evaluation, May to August 2026 held-out test"><div class="train"><span>Training</span></div><div class="tune"><span>Tune</span></div><div class="review"><span>Eval.</span></div><div class="test"><span>Final test</span></div></div><div class="time-dates" aria-hidden="true"><span>Jan 2025</span><span>Jan 2026</span><span>Mar 2026</span><span>May–Aug 2026</span></div><div class="split-list"><div class="split-item" style="--split:#25566e"><strong>Training</strong><span>Jan–Dec 2025</span><b>298,147</b><span>Fit models</span></div><div class="split-item" style="--split:#477e90"><strong>Threshold selection</strong><span>Jan–Feb 2026</span><b>44,902</b><span>Select warning thresholds</span></div><div class="split-item" style="--split:#09677b"><strong>Preliminary evaluation</strong><span>Mar–Apr 2026</span><b>51,443</b><span>Compare results</span></div><div class="split-item" style="--split:#8196a6"><strong>Final test (held out)</strong><span>May–Aug 2026</span><b>104,028</b><span>Not evaluated yet</span></div></div><p class="note">Timeline widths represent months, not flight counts.</p></div></section>
+<section class="flow-section" aria-labelledby="results-heading"><h2 id="results-heading">Model results</h2><p class="section-copy">Preliminary evaluation on 51,443 unseen flights in March–April 2026.</p>
+<div class="picker" id="picker" role="group" aria-label="Choose prediction model"><span class="picker-label">Model</span></div>
+<section class="workbench" aria-label="Selected model results"><div class="selected"><div><h2 id="name"></h2><p id="description"></p></div><div class="threshold">Warning threshold<strong id="threshold"></strong></div></div>
+<div class="main-grid"><section class="panel"><h3>Predictive performance</h3><p class="section-label">Higher is better · independent of warning threshold</p><div id="performance" class="metric-plot"></div><div class="legend"><span><i></i>Selected model</span><span><i class="marker"></i>Baseline</span></div><div class="numbers" id="scoreNumbers"></div></section>
+<section class="panel"><h3>Prediction errors</h3><p class="section-label">Actual outcomes at the selected warning threshold</p><div id="errorPlot" class="error-plot"></div><div class="legend"><span><i class="correct"></i>Correct</span><span><i class="wrong"></i>Incorrect</span></div><div class="error-numbers" id="errorNumbers"></div></section></div><p class="insight" id="insight" aria-live="polite"></p></section><div class="compare-open"><h3>All model results</h3><div class="comparison-wrap"><table class="comparison"><thead><tr><th>Model</th><th>Average precision ↑</th><th>ROC-AUC ↑</th><th>Recall ↑</th><th>Weighted loss ↓</th></tr></thead><tbody id="comparison"></tbody></table></div></div></section>
+<section class="flow-section" aria-labelledby="matrix-heading"><h2 id="matrix-heading">Confusion matrices</h2><p class="section-copy">Actual outcomes are rows; predicted outcomes are columns. Each matrix uses its model's selected warning threshold and the same 51,443 evaluation flights.</p><div class="matrix-legend"><span>0</span><span class="matrix-gradient" aria-hidden="true"></span><span id="matrixMax"></span><span>flights</span></div><div class="matrix-grid" id="matrices"></div></section>
+<section class="flow-section" aria-labelledby="features-heading"><h2 id="features-heading">Which variables matter most?</h2><p class="section-copy">Permutation feature importance measures how much predictive performance drops when a variable is shuffled.</p><div class="workbench feature-workbench"><div class="selected"><div><h3>Feature importance by model</h3><p id="importanceSummary" aria-live="polite"></p></div><div><label for="importanceModel" class="picker-label">Model</label><select id="importanceModel"></select></div></div><div class="panel"><div class="importance" id="importance"></div><div class="imp-row imp-axis"><span></span><div id="importanceAxis"></div><span></span></div><p class="section-label">Decrease in average precision (percentage points) · positive values indicate greater predictive importance.</p></div></div><div class="compare-open"><h3>Most useful variable in each model</h3><div class="comparison-wrap"><table class="comparison feature-table"><thead><tr><th>Model</th><th>Top variable</th><th>Average precision decrease (pp)</th></tr></thead><tbody id="importanceComparison"></tbody></table></div></div><p class="note">Calculated on 6,000 January–February 2026 flights with two shuffles per feature. These results predict combined delays and cancellations, not delays alone. Correlated variables may share importance; negative values can reflect sampling variation. Importance does not establish causation.</p></section>
+<section class="example"><div class="example-head"><div><h2>Try a historical flight</h2><p>Use the selected model to inspect an actual flight from the evaluation set.</p></div><div><label for="flightselect">Flight example</label><select id="flightselect"></select></div></div><div class="ticket"><section class="flight-data"><h3>Scheduled flight</h3><div id="route" class="route"></div><dl id="flightmeta" class="flight-meta"></dl></section><section class="flight-result"><h3 id="predictionTitle">Predicted disruption probability</h3><div class="probline"><strong id="prob"></strong><span id="warning"></span></div><div class="rail" id="probRail"></div><div class="axis"><span>0%</span><span id="thresholdLabel"></span><span>100%</span></div><div class="reveal-row"><button class="reveal" id="reveal" aria-expanded="false" aria-controls="actual">Reveal actual outcome</button><span id="actual" class="actual" hidden></span></div></section></div></section>
+<section class="extra"><details><summary>Methodology and limitations</summary><p>Train: 298,147 flights (2025). Threshold selection: 44,902 flights (Jan–Feb 2026). Preliminary evaluation: 51,443 flights (Mar–Apr 2026). Final May–Aug 2026 test set remains untouched.</p><p>Weighted loss per flight: missed delay = 1; missed cancellation = 5; false warning = 1. These are illustrative consequence units, not dollar costs. Diverted flights are excluded. Baseline predicts the 2025 disruption prevalence for every flight. Each model's threshold minimizes loss on Jan–Feb only.</p><p>Only scheduled characteristics are used. No live weather or operational data is included. The binary probability combines delay and cancellation; it is not a cancellation probability or separate expected economic cost. Model parameters: <span id="parameters"></span>.</p></details></section></main>
+<script>window.RESULTS = {
+  "counts": {
+    "train": 298147,
+    "tune": 44902,
+    "review": 51443,
+    "review_positive": 12330,
+    "review_cancelled": 1011
+  },
+  "prevalence": 0.23968275567132555,
+  "results": {
+    "Prevalence baseline": {
+      "threshold": 0.24000000000000002,
+      "ap": 0.23968275567132555,
+      "auc": 0.5,
+      "brier": 0.1822592977574821,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "loss": 0.3182940341737457,
+      "cancellation_recall": 0.0,
+      "delay_recall": 0.0,
+      "tn": 39113,
+      "fp": 0,
+      "fn": 12330,
+      "tp": 0
+    },
+    "Logistic regression": {
+      "threshold": 0.39,
+      "ap": 0.34536713230829075,
+      "auc": 0.6406555120544216,
+      "brier": 0.17558688202043019,
+      "precision": 0.4476075105996366,
+      "recall": 0.059935117599351176,
+      "f1": 0.10571489879121665,
+      "loss": 0.3145811869447738,
+      "cancellation_recall": 0.09000989119683482,
+      "delay_recall": 0.05724887357540419,
+      "tn": 38201,
+      "fp": 912,
+      "fn": 11591,
+      "tp": 739
+    },
+    "Decision tree": {
+      "threshold": 0.52,
+      "ap": 0.291711859081507,
+      "auc": 0.6029514520999514,
+      "brier": 0.17777081578795584,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "loss": 0.3182940341737457,
+      "cancellation_recall": 0.0,
+      "delay_recall": 0.0,
+      "tn": 39113,
+      "fp": 0,
+      "fn": 12330,
+      "tp": 0
+    },
+    "Random forest": {
+      "threshold": 0.29000000000000004,
+      "ap": 0.3350722200110509,
+      "auc": 0.6318496375703819,
+      "brier": 0.17747290690745185,
+      "precision": 0.4157357940747936,
+      "recall": 0.06942416869424169,
+      "f1": 0.11897977621794427,
+      "loss": 0.3187411309604805,
+      "cancellation_recall": 0.08011869436201781,
+      "delay_recall": 0.06846894601996643,
+      "tn": 37910,
+      "fp": 1203,
+      "fn": 11474,
+      "tp": 856
+    },
+    "XGBoost": {
+      "threshold": 0.33,
+      "ap": 0.34559275605448214,
+      "auc": 0.6397840752092079,
+      "brier": 0.17519967257976532,
+      "precision": 0.4316661357120102,
+      "recall": 0.10989456609894566,
+      "f1": 0.17518908785312562,
+      "loss": 0.3142701630931322,
+      "cancellation_recall": 0.1572700296735905,
+      "delay_recall": 0.10566304443855465,
+      "tn": 37329,
+      "fp": 1784,
+      "fn": 10975,
+      "tp": 1355
+    }
+  },
+  "importance": {
+    "Logistic regression": {
+      "airline_code": 0.014506401913855133,
+      "origin": 0.026049634674885636,
+      "dest": 0.013592968552636031,
+      "month": -0.000521430446238702,
+      "day_of_week": 0.019382632213535617,
+      "departure_hour": 0.009452949574884517,
+      "arrival_hour": 0.013166495727579525,
+      "sched_elapsed_time": 0.03039002893897,
+      "distance": 0.03326622449521677
+    },
+    "Decision tree": {
+      "airline_code": 0.003455725560142675,
+      "origin": 0.0017112164781306338,
+      "dest": 0.0010039686136785742,
+      "month": 0.0002919802141713168,
+      "day_of_week": 0.0068537291611769635,
+      "departure_hour": 0.0261809739960307,
+      "arrival_hour": 9.587905241298378e-05,
+      "sched_elapsed_time": 0.00023110769125070374,
+      "distance": 0.0007653576341431767
+    },
+    "Random forest": {
+      "airline_code": 0.006207798486468297,
+      "origin": 0.004656514723569677,
+      "dest": 0.0006934779356701781,
+      "month": -0.0013592099598869478,
+      "day_of_week": 0.01737974602231737,
+      "departure_hour": 0.006539299797379383,
+      "arrival_hour": 0.018583496661913307,
+      "sched_elapsed_time": 7.360956599930524e-05,
+      "distance": -0.0010851720034936452
+    },
+    "XGBoost": {
+      "airline_code": 0.009047225316226204,
+      "origin": 0.008369919232779688,
+      "dest": 0.0035147589441702765,
+      "month": -0.0008647463281583612,
+      "day_of_week": 0.01912136908553802,
+      "departure_hour": 0.01399070489326859,
+      "arrival_hour": 0.005878487926962939,
+      "sched_elapsed_time": 0.0002682577161113586,
+      "distance": 0.0016091242750488066
+    }
+  },
+  "examples": [
+    {
+      "date": "2026-04-10",
+      "airline": "WN",
+      "origin": "ONT",
+      "dest": "LAS",
+      "dep": 1025,
+      "arr": 1095,
+      "distance": 197,
+      "duration": 70.0,
+      "actual": "on_time",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.2447519935419342,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.2521128572250856,
+        "XGBoost": 0.27560189366340637
+      }
+    },
+    {
+      "date": "2026-03-06",
+      "airline": "B6",
+      "origin": "TPA",
+      "dest": "BOS",
+      "dep": 650,
+      "arr": 831,
+      "distance": 1185,
+      "duration": 181.0,
+      "actual": "on_time",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.1774891445427253,
+        "Decision tree": 0.17947008831861355,
+        "Random forest": 0.21551303324265766,
+        "XGBoost": 0.17381547391414642
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "airline": "G4",
+      "origin": "PHX",
+      "dest": "PIT",
+      "dep": 951,
+      "arr": 1359,
+      "distance": 1814,
+      "duration": 228.0,
+      "actual": "on_time",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.22830647792484257,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.27134571650128025,
+        "XGBoost": 0.2702854573726654
+      }
+    },
+    {
+      "date": "2026-03-06",
+      "airline": "WN",
+      "origin": "DAL",
+      "dest": "ABQ",
+      "dep": 1320,
+      "arr": 1375,
+      "distance": 580,
+      "duration": 115.0,
+      "actual": "delayed",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.2750940051333975,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.2585227394581031,
+        "XGBoost": 0.27808451652526855
+      }
+    },
+    {
+      "date": "2026-04-11",
+      "airline": "OO",
+      "origin": "ELM",
+      "dest": "DTW",
+      "dep": 969,
+      "arr": 1056,
+      "distance": 331,
+      "duration": 87.0,
+      "actual": "delayed",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.1342249813822888,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.24690614314105525,
+        "XGBoost": 0.24179422855377197
+      }
+    },
+    {
+      "date": "2026-04-21",
+      "airline": "AA",
+      "origin": "DFW",
+      "dest": "ABQ",
+      "dep": 1259,
+      "arr": 1315,
+      "distance": 569,
+      "duration": 116.0,
+      "actual": "delayed",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.28776506272609215,
+        "Decision tree": 0.1941439965038785,
+        "Random forest": 0.3217356985447558,
+        "XGBoost": 0.323186993598938
+      }
+    },
+    {
+      "date": "2026-03-16",
+      "airline": "UA",
+      "origin": "IAD",
+      "dest": "BOS",
+      "dep": 1075,
+      "arr": 1176,
+      "distance": 412,
+      "duration": 101.0,
+      "actual": "cancelled",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.2841667709316209,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.2673511862321186,
+        "XGBoost": 0.2953803539276123
+      }
+    },
+    {
+      "date": "2026-04-28",
+      "airline": "OO",
+      "origin": "MKE",
+      "dest": "ORD",
+      "dep": 645,
+      "arr": 714,
+      "distance": 67,
+      "duration": 69.0,
+      "actual": "cancelled",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.13910565367383212,
+        "Decision tree": 0.12404787812840043,
+        "Random forest": 0.20106195560437926,
+        "XGBoost": 0.16885115206241608
+      }
+    },
+    {
+      "date": "2026-03-27",
+      "airline": "YX",
+      "origin": "LGA",
+      "dest": "ILM",
+      "dep": 882,
+      "arr": 997,
+      "distance": 500,
+      "duration": 115.0,
+      "actual": "cancelled",
+      "predictions": {
+        "Prevalence baseline": 0.2347466182789027,
+        "Logistic regression": 0.24648687906756245,
+        "Decision tree": 0.2798452887834368,
+        "Random forest": 0.24047802908961752,
+        "XGBoost": 0.21871989965438843
+      }
+    }
+  ],
+  "parameters": {
+    "Logistic regression": {
+      "C": 1,
+      "max_iter": 500
+    },
+    "Decision tree": {
+      "max_depth": 10,
+      "max_features": null,
+      "min_samples_leaf": 100
+    },
+    "Random forest": {
+      "max_depth": 12,
+      "max_features": "sqrt",
+      "min_samples_leaf": 40,
+      "n_estimators": 40
+    },
+    "XGBoost": {
+      "colsample_bytree": 0.85,
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "n_estimators": 100,
+      "subsample": 0.85
+    }
+  }
+};
+</script><script>
+'use strict';
+const D=window.RESULTS, R=D.results, base=R['Prevalence baseline'], names=Object.keys(D.importance);let selected='Logistic regression', flightIndex=0, revealed=false;
+const $=id=>document.getElementById(id), pct=x=>(x*100).toFixed(1)+'%', fmt=x=>x.toLocaleString('en-US'), dec=x=>x.toFixed(3);
+const descriptions={'Logistic regression':'Estimates disruption probability from a weighted combination of scheduled flight characteristics.','Decision tree':'Splits flights into groups using a sequence of decision rules.','Random forest':'Averages predictions from many decision trees trained on different samples.','XGBoost':'Builds trees sequentially to improve predictions by learning from earlier errors.'};
+const labels={airline_code:'Airline',origin:'Origin airport',dest:'Destination airport',month:'Month',day_of_week:'Day of week',departure_hour:'Departure hour',arrival_hour:'Arrival hour',sched_elapsed_time:'Scheduled duration',distance:'Distance'};
+const airlines={WN:'Southwest Airlines',B6:'JetBlue Airways',G4:'Allegiant Air',OO:'SkyWest Airlines',AA:'American Airlines',UA:'United Airlines',YX:'Republic Airways'};
+const clock=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function metric(label,val,ref){return `<div class="metric-row"><div class="metric-head"><span>${label}</span><strong>${dec(val)}</strong></div><div class="rail" role="img" aria-label="${label} ${dec(val)}; baseline ${dec(ref)}"><div class="fill" style="width:${val*100}%"></div><div class="reference" style="left:${ref*100}%" title="Baseline ${dec(ref)}"></div></div></div>`}
+function errorRow(label,correct,wrong,correctLabel,wrongLabel){let n=correct+wrong;return `<div class="error-row"><div class="error-title">${label}<span>${fmt(n)} flights</span></div><div class="stack" role="img" aria-label="${fmt(correct)} ${correctLabel}; ${fmt(wrong)} ${wrongLabel}"><div class="correct-seg" style="width:${correct/n*100}%"></div><div class="wrong-seg" style="width:${wrong/n*100}%"></div></div><div class="split-labels"><span>${fmt(correct)} ${correctLabel}</span><b>${fmt(wrong)} ${wrongLabel}</b></div></div>`}
+function renderImportance(){
+ const entries=Object.entries(D.importance[selected]).sort((a,b)=>b[1]-a[1]);
+ const lo=-.005,hi=.035,pos=x=>(x-lo)/(hi-lo)*100;
+ const pp=v=>(v*100).toFixed(2);
+ $('importanceModel').value=selected;
+ $('importanceSummary').textContent=labels[entries[0][0]]+' ranks first for '+selected+' ('+pp(entries[0][1])+' percentage-point decrease).';
+ $('importance').innerHTML=entries.map(([key,v])=>`<div class="imp-row"><span>${labels[key]}</span><div class="imp-track" role="img" aria-label="${labels[key]}: ${pp(v)} percentage points"><div class="imp-zero" style="left:${pos(0)}%"></div><div class="imp-bar ${v<0?'neg':''}" style="left:${pos(Math.min(0,v))}%;width:${Math.abs(pos(v)-pos(0))}%"></div></div><span class="imp-num">${pp(v)}</span></div>`).join('');
+ $('importanceAxis').innerHTML=[0,.01,.02,.03].map(v=>`<span style="left:${pos(v)}%">${(v*100).toFixed(0)}</span>`).join('');
+ $('importanceComparison').innerHTML=names.map(n=>{const [k,v]=Object.entries(D.importance[n]).sort((a,b)=>b[1]-a[1])[0];return `<tr class="${n===selected?'active':''}"><td>${n}</td><td>${labels[k]}</td><td>${pp(v)}</td></tr>`}).join('');
+}
+function renderMatrices(){const max=Math.max(...names.flatMap(n=>[R[n].tn,R[n].fp,R[n].fn,R[n].tp]));$('matrixMax').textContent=fmt(max);const shades=v=>{const t=v/max;return [Math.round(237+(8-237)*t),Math.round(244+(70-244)*t),Math.round(250+(107-250)*t)].join(',')};$('matrices').innerHTML=names.map(n=>{const m=R[n];const cells=[[m.tn,'True negative'],[m.fp,'False positive'],[m.fn,'False negative'],[m.tp,'True positive']];return `<article class="matrix-block ${n===selected?'active':''}" aria-label="${n} confusion matrix"><div class="matrix-head"><h3>${n}</h3><span>Threshold ${pct(m.threshold)}</span></div><div class="matrix-chart"><div class="matrix-x">Predicted outcome</div><div class="matrix-col"><span>On time (0)</span><span>Disrupted (1)</span></div><div class="matrix-y">Actual outcome</div><div class="matrix-row"><span>On time (0)</span><span>Disrupted (1)</span></div><div class="matrix-cells">${cells.map(([v,l])=>`<div class="matrix-cell" style="background:rgb(${shades(v)});color:${v/max>.58?'#fff':'#142c40'}"><strong>${fmt(v)}</strong><small>${l}</small></div>`).join('')}</div></div><p class="matrix-note">${fmt(m.fn)} missed disruptions · ${fmt(m.fp)} false warnings</p></article>`}).join('')}
+function renderModel(){const m=R[selected];document.querySelectorAll('.model-button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===selected)));$('name').textContent=selected;$('description').textContent=descriptions[selected];$('threshold').textContent=pct(m.threshold);$('performance').innerHTML=metric('Average precision',m.ap,base.ap)+metric('ROC-AUC',m.auc,base.auc)+'<div class="axis"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>';$('scoreNumbers').innerHTML=`<div><span>Precision</span><strong>${m.tp+m.fp?pct(m.precision):'N/A'}</strong></div><div><span>Recall</span><strong>${pct(m.recall)}</strong></div><div><span>F1 score</span><strong>${dec(m.f1)}</strong></div>`;$('errorPlot').innerHTML=errorRow('On time',m.tn,m.fp,'correct','false warnings')+errorRow('Disrupted',m.tp,m.fn,'caught','missed');let change=(base.loss-m.loss)/base.loss*100;$('errorNumbers').innerHTML=`<div><span>Weighted loss ↓</span><strong>${m.loss.toFixed(4)}</strong><small>Baseline ${base.loss.toFixed(4)}</small></div><div><span>Brier error ↓</span><strong>${m.brier.toFixed(4)}</strong><small>Baseline ${base.brier.toFixed(4)}</small></div><div><span>Cancellations caught</span><strong>${pct(m.cancellation_recall)}</strong><small>${fmt(Math.round(m.cancellation_recall*D.counts.review_cancelled))} / ${fmt(D.counts.review_cancelled)}</small></div>`;$('insight').innerHTML=m.tp+m.fp===0?'<strong>No warnings issued.</strong> At this threshold, the model missed every disruption. Precision is undefined because it never predicted a disruption.':`<strong>${Math.abs(change).toFixed(2)}% ${change>=0?'lower':'higher'} weighted loss than baseline.</strong> The model caught ${pct(m.recall)} of disruptions and missed ${fmt(m.fn)}. Preliminary results only.`;$('comparison').innerHTML=Object.entries(R).map(([n,s])=>`<tr class="${n===selected?'active':''}"><td>${n}</td><td>${s.ap.toFixed(4)}</td><td>${s.auc.toFixed(4)}</td><td>${pct(s.recall)}</td><td>${s.loss.toFixed(4)}</td></tr>`).join('');$('parameters').textContent=Object.entries(D.parameters[selected]).map(([k,v])=>`${k}=${v}`).join(', ');renderImportance();renderMatrices();renderFlight()}
+function renderFlight(){const f=D.examples[flightIndex],m=R[selected],p=f.predictions[selected],warn=p>=m.threshold;$('route').innerHTML=`${f.origin}<svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12h30m-8-8 8 8-8 8" stroke-linecap="round" stroke-linejoin="round"/></svg>${f.dest}`;$('flightmeta').innerHTML=[['Date',f.date],['Airline',airlines[f.airline]||f.airline],['Departure (local)',clock(f.dep)],['Arrival (local)',clock(f.arr)],['Distance',fmt(f.distance)+' mi'],['Duration',fmt(f.duration)+' min']].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');$('predictionTitle').textContent=selected+' · disruption probability';$('prob').textContent=pct(p);$('warning').textContent=warn?'Disruption warning':'No warning';$('warning').className=warn?'warning':'below';$('probRail').innerHTML=`<div class="fill" style="width:${p*100}%"></div><div class="reference" style="left:${m.threshold*100}%" title="Warning threshold ${pct(m.threshold)}"></div>`;$('probRail').setAttribute('role','img');$('probRail').setAttribute('aria-label',`Predicted disruption probability ${pct(p)}, warning threshold ${pct(m.threshold)}`);$('thresholdLabel').textContent='Threshold '+pct(m.threshold);const label={on_time:'On time',delayed:'Delayed (15+ min)',cancelled:'Cancelled'}[f.actual];$('actual').textContent=label+' · '+((f.actual!=='on_time')===warn?'Correct classification':'Incorrect classification');$('actual').hidden=!revealed;$('reveal').textContent=revealed?'Hide actual outcome':'Reveal actual outcome';$('reveal').setAttribute('aria-expanded',String(revealed))}
+for(const name of names){const b=document.createElement('button');b.type='button';b.className='model-button';b.textContent=name;b.addEventListener('click',()=>{selected=name;renderModel()});$('picker').append(b)}
+for(const n of names){const option=document.createElement('option');option.value=n;option.textContent=n;$('importanceModel').append(option)}
+$('importanceModel').addEventListener('change',e=>{selected=e.target.value;renderModel()});
+D.examples.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Flight ${i+1} · ${f.origin} to ${f.dest} · ${f.date}`;$('flightselect').append(o)});$('flightselect').addEventListener('change',e=>{flightIndex=Number(e.target.value);revealed=false;renderFlight()});$('reveal').addEventListener('click',()=>{revealed=!revealed;renderFlight()});renderModel();
+</script></body></html>
